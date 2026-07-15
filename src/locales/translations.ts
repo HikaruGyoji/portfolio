@@ -304,6 +304,11 @@ export const translations = {
           year: '2023',
         },
         {
+          name: 'Nidan in Go Qualified',
+          issuer: 'The Nihon Ki-in',
+          year: '2026',
+        },
+        {
           name: 'TOEIC Listening & Reading Score 815',
           issuer: 'The Institute for International Business Communication',
           year: '2024',
@@ -637,6 +642,11 @@ export const translations = {
           name: '囲碁1級',
           issuer: '日本棋院',
           year: '2023',
+        },
+        {
+          name: '囲碁二段',
+          issuer: '日本棋院',
+          year: '2026',
         },
         {
           name: 'TOEIC Listening & Reading 815点',
