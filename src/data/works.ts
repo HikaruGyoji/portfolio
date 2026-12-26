@@ -97,12 +97,12 @@ export const earlier: Work[] = [
   {
     star: 'Grumium', kind: 'design', name: { en: 'Business card', ja: '個人名刺' },
     text: { en: 'My own card', ja: '自分の名刺' },
-    image: here('thumbs/business-card.webp'), href: 'https://hikarugyoji.github.io/business-card/',
+    image: here('thumbs/business-card.webp'), href: here('img/design/business-card.png'),
   },
   {
     star: 'Kuma', kind: 'design', name: { en: 'Business card 2', ja: '個人名刺 2' },
     text: { en: 'For a personal trainer', ja: 'パーソナルトレーナーの名刺' },
-    image: here('thumbs/business-card-2.webp'), href: 'https://hikarugyoji.github.io/business-card-2/',
+    image: here('thumbs/business-card-2.webp'), href: here('img/design/business-card-2.png'),
   },
   {
     star: 'Rastaban', kind: 'design', name: { en: 'Sutekina Camp', ja: '素敵なキャンプ' },
