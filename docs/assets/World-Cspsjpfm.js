@@ -1,4 +1,4 @@
-import{a as Bs}from"./index-UdYUgZo3.js";/**
+import{a as Bs}from"./index-OI6DxItO.js";/**
  * @license
  * Copyright 2010-2026 Three.js Authors
  * SPDX-License-Identifier: MIT
