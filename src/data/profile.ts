@@ -9,7 +9,7 @@ export const timeline: { year?: string; title: Localized; description: Localized
   },
   {
     year: '2021',
-    title: { en: 'Infrastructure engineer, SoftBank', ja: 'インフラエンジニア、ソフトバンク' },
+    title: { en: 'Software engineer, SoftBank', ja: 'ソフトウェアエンジニア、ソフトバンク' },
     description: { en: 'Ran and maintained customer management systems.', ja: '顧客管理システムの運用・保守を担当。' },
   },
   {

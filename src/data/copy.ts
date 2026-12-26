@@ -3,7 +3,7 @@ import type { Kind, Status } from './works';
 export type Language = 'en' | 'ja';
 
 const en = {
-  title: 'Hikaru Gyoji | Software engineer',
+  title: 'Hikaru Gyoji | Software developer',
   nav: { apps: 'Apps', experience: 'Experience', earlier: 'Earlier work', contact: 'Contact' },
   menu: 'Menu',
   close: 'Close',
@@ -11,7 +11,7 @@ const en = {
   skip: 'Skip to content',
   hero: {
     name: 'Hikaru Gyoji',
-    role: 'Software engineer in Vancouver',
+    role: 'Software developer in Vancouver',
     /** The character in the middle is a button that calls the stars together. */
     lead: ['My first name, ', ', means light, so I turned my apps into stars. Seven are live on the App\u00a0Store and Google\u00a0Play. I design, build, and run them all.'],
     gather: 'Watch the stars form the character 光',
@@ -69,7 +69,7 @@ const en = {
 };
 
 const ja: typeof en = {
-  title: '行事 光 | ソフトウェアエンジニア',
+  title: '行事 光 | ソフトウェア開発者',
   nav: { apps: 'アプリ', experience: '経歴', earlier: 'これまでの制作', contact: 'お問い合わせ' },
   menu: 'メニュー',
   close: '閉じる',
@@ -77,7 +77,7 @@ const ja: typeof en = {
   skip: '本文へ移動',
   hero: {
     name: '行事 光',
-    role: 'バンクーバーのソフトウェアエンジニア',
+    role: 'バンクーバーのソフトウェア開発者',
     lead: ['名前は「', '」。だから、作ったアプリを星にしました。App\u00a0Store と Google\u00a0Play で公開中の7つは、企画から運営まで、すべて一人で手がけています。'],
     gather: '星が集まって「光」の字になるのを見る',
     apps: 'アプリを見る',
