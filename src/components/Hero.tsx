@@ -1,72 +1,47 @@
-import React from "react";
-import { Mail, Twitter, Instagram, Linkedin } from "lucide-react";
-import { useLanguage } from "../contexts/LanguageContext";
-import { translations } from "../locales/translations";
+import { apps } from '../data/apps';
+import { useLanguage } from '../contexts/LanguageContext';
+import { useMotion } from '../contexts/MotionContext';
+import { live } from '../live';
 
-const Hero = () => {
-  const { language } = useLanguage();
-  const t = translations[language];
+export default function Hero() {
+  const { language, t } = useLanguage();
+  const { moving } = useMotion();
+  const [before, after] = t.hero.lead;
 
   return (
-    <section
-      id="top"
-      className="min-h-screen flex items-center justify-center relative overflow-hidden"
-      style={{
-        background: `url('/portfolio/static/background.gif') no-repeat center center/cover`,
-      }}
-    >
-      {/* 背景のグラデーションオーバーレイ */}
-      <div className="absolute inset-0 bg-gradient-to-br from-teal-500/20 to-purple-500/20"></div>
-
-      {/* カードで囲まれた全体コンテンツ */}
-      <div className="mt-16 relative z-10 bg-zinc-800/70 text-zinc-100 p-8 rounded-lg shadow-lg max-w-2xl mx-auto">
-        {/* タイトルと名前 */}
-        <div className="mb-4 text-left">
-          <h1 className="text-2xl md:text-3xl font-bold mb-2 bg-gradient-to-r from-teal-400 to-purple-400 text-transparent bg-clip-text max-w-fit">
-            {t.hero.title}
-          </h1>
-          <h2 className="text-2xl md:text-4xl font-bold mb-4">{t.hero.name}</h2>
-          <p className="text-lg md:text-xl mb-4">{t.hero.summary}</p>
-          <p className="text-lg md:text-xl mb-4">{t.hero.summary2}</p>
-          <p className="text-lg md:text-xl mb-4">{t.hero.summary3}</p>
+    <section id="top" data-stop="hero" className="relative">
+      <div data-pin className="relative flex min-h-svh flex-col">
+        <div className="wrap hero-text">
+          <div className="veil max-w-[29rem] xl:max-w-[33rem]">
+            <h1 className="hero-name">{t.hero.name}</h1>
+            <p className="mt-2 text-xl font-medium text-aurora sm:mt-4 sm:text-2xl">{t.hero.role}</p>
+            <p className="mt-3 leading-relaxed text-mist sm:mt-6 sm:text-xl sm:leading-relaxed">
+              {before}
+              {moving ? (
+                <button type="button" lang="ja" onClick={() => live.world?.gather()} title={t.hero.gather} aria-label={t.hero.gather} className="glyph">
+                  光
+                </button>
+              ) : (
+                <span lang="ja">光</span>
+              )}
+              {after}
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3 sm:mt-8">
+              <a href="#apps" className="button-solid">{t.hero.apps}</a>
+              <a href="#contact" className="button-line">{t.hero.contact}</a>
+            </div>
+          </div>
         </div>
-
-        {/* アイコンリンク */}
-        <div className="flex space-x-6 mb-8">
-          <a
-            href="mailto:hikarugyoji@gmail.com"
-            className="hover:text-teal-400 transition-colors"
-          >
-            <Mail size={24} />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/hikaru-gyoji-8221a936b"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-teal-400 transition-colors"
-          >
-            <Linkedin size={24} />
-          </a>
-          <a
-            href="https://x.com/hikarugyoji"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-teal-400 transition-colors"
-          >
-            <Twitter size={24} />
-          </a>
-          <a
-            href="https://instagram.com/hikarugyoji?igshid=OGQ5ZDc2ODk2ZA=="
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-teal-400 transition-colors"
-          >
-            <Instagram size={24} />
-          </a>
-        </div>
+        <div data-slot className="hero-sky" />
+        <nav aria-label={t.dipper.label} className="labels">
+          {apps.map((app) => (
+            <a key={app.id} href={`#${app.id}`} data-star={app.star} className={`star-label star-${app.id}`}>
+              <span>{app.name[language]}</span>
+            </a>
+          ))}
+        </nav>
+        <p className="hero-caption">{t.hero.caption}</p>
       </div>
     </section>
   );
-};
-
-export default Hero;
+}

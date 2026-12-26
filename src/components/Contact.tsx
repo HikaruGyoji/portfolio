@@ -1,157 +1,75 @@
-import React, { useState } from "react";
-import { Mail, MessageSquare, Send } from "lucide-react";
-import { useLanguage } from "../contexts/LanguageContext";
-import { translations } from "../locales/translations";
+import { useState, type FormEvent } from 'react';
+import { useLanguage } from '../contexts/LanguageContext';
+import { profiles } from '../data/copy';
 
-const Contact = () => {
-  const { language } = useLanguage();
-  const t = translations[language];
+const FORM_URL =
+  'https://docs.google.com/forms/u/4/d/e/1FAIpQLSfMPdTuO0zn1VF9KVLl4J_mt98G4nyjOdOaDpbCsM5wNw4nsA/formResponse';
+const FIELDS = { name: 'entry.5463756', email: 'entry.2145872422', message: 'entry.614190020' };
 
-  // Google FormのURL
-  const googleFormUrl =
-    "https://docs.google.com/forms/u/4/d/e/1FAIpQLSfMPdTuO0zn1VF9KVLl4J_mt98G4nyjOdOaDpbCsM5wNw4nsA/formResponse";
+type State = 'idle' | 'sending' | 'sent' | 'failed';
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+export default function Contact() {
+  const { t } = useLanguage();
+  const [state, setState] = useState<State>('idle');
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData({
-      ...formData,
-      [name]: value,
-    });
-  };
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setError(null);
-
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setState('sending');
     try {
-      const formBody = new URLSearchParams({
-        "entry.5463756": formData.name,
-        "entry.2145872422": formData.email,
-        "entry.614190020": formData.message,
-      });
-
-      await fetch(googleFormUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: formBody.toString(),
-        mode: "no-cors", // CORS制限を回避
-      });
-
-      alert("メッセージを送信しました。");
-      setFormData({ name: "", email: "", message: "" }); // フォームをリセット
-    } catch (err) {
-      setError(
-        "フォームの送信中にエラーが発生しました。もう一度お試しください。"
-      );
-    } finally {
-      setIsSubmitting(false);
+      // Google Forms does not allow reading the response, so only a network failure can be detected.
+      await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form) as never) });
+      form.reset();
+      setState('sent');
+    } catch {
+      setState('failed');
     }
   };
 
   return (
-    <section id="contact" className="py-20 bg-zinc-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-4xl font-bold mb-12 text-center bg-gradient-to-r from-teal-400 to-purple-400 text-transparent bg-clip-text max-w-fit">
-          {t.contact.title}
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          <div className="space-y-8">
-            <h3 className="text-2xl font-semibold text-zinc-100">
-              {t.contact.info}
-            </h3>
-            <div className="space-y-4">
-              <div className="flex items-center space-x-4 text-zinc-400">
-                <Mail className="text-teal-400" size={24} />
-                <span>hikarugyoji[at]gmail.com</span>
-              </div>
-              <div className="flex items-center space-x-4 text-zinc-400">
-                <MessageSquare className="text-teal-400" size={24} />
-                <span>{t.contact.available}</span>
-              </div>
+    <section id="contact" data-stop="contact" className="relative">
+      <div data-pin className="contact-pin">
+        <div className="wrap grid gap-8 lg:grid-cols-[1fr_26rem] lg:gap-20 xl:grid-cols-[1fr_28rem]">
+          <div>
+            <div className="veil max-w-md">
+              <h2 className="section-title">{t.contact.title}</h2>
+              <p className="mt-3 text-pretty text-lg leading-relaxed text-mist">{t.contact.intro}</p>
+              <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1">
+                {profiles.map(([name, href]) => (
+                  <li key={name}><a href={href} target="_blank" rel="noreferrer" className="text-link inline-block py-1.5">{name}</a></li>
+                ))}
+              </ul>
+              <p className="mt-2 text-mist">hikarugyoji[at]gmail.com</p>
             </div>
+            <div data-slot className="polaris-slot" />
           </div>
-
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <label
-                htmlFor="name"
-                className="block text-sm font-medium text-zinc-400 mb-2"
-              >
-                {t.contact.name}
-              </label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                className="w-full px-4 py-2 bg-zinc-800 border border-zinc-700 rounded-lg focus:outline-none focus:border-teal-400 text-zinc-100"
-                required
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-zinc-400 mb-2"
-              >
-                {t.contact.email}
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                className="w-full px-4 py-2 bg-zinc-800 border border-zinc-700 rounded-lg focus:outline-none focus:border-teal-400 text-zinc-100"
-                required
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="message"
-                className="block text-sm font-medium text-zinc-400 mb-2"
-              >
-                {t.contact.message}
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                rows={4}
-                className="w-full px-4 py-2 bg-zinc-800 border border-zinc-700 rounded-lg focus:outline-none focus:border-teal-400 text-zinc-100 resize-none"
-                required
-              />
-            </div>
-            <button
-              type="submit"
-              className="inline-flex items-center px-6 py-3 bg-teal-500 text-white rounded-lg hover:bg-teal-600 transition-colors"
-              disabled={isSubmitting}
-            >
-              <Send size={20} className="mr-2" />
-              {isSubmitting ? t.contact.sending : t.contact.send}
+          <form onSubmit={submit} className="panel space-y-4 self-start p-5 sm:p-7">
+            <label className="block">
+              <span className="field-label">{t.contact.name}</span>
+              <input name={FIELDS.name} autoComplete="name" required className="field" />
+            </label>
+            <label className="block">
+              <span className="field-label">{t.contact.email}</span>
+              <input type="email" name={FIELDS.email} autoComplete="email" required className="field" />
+            </label>
+            <label className="block">
+              <span className="field-label">{t.contact.message}</span>
+              <textarea name={FIELDS.message} rows={5} required className="field resize-y" />
+            </label>
+            <button type="submit" disabled={state === 'sending'} className="button-solid disabled:opacity-60">
+              {state === 'sending' ? t.contact.sending : t.contact.send}
             </button>
-            {error && <p className="text-red-500">{error}</p>}
+            <p role="status" className={state === 'failed' ? 'text-red-300' : 'text-aurora'}>
+              {state === 'sent' && t.contact.sent}
+              {state === 'failed' && t.contact.failed}
+            </p>
           </form>
         </div>
+        <footer className="wrap mt-auto pb-6 pt-16 text-sm leading-relaxed text-mist">
+          <p>{t.footer.made}</p>
+          <p className="mt-1 max-w-3xl">{t.footer.credits}</p>
+        </footer>
       </div>
     </section>
   );
-};
-
-export default Contact;
+}
